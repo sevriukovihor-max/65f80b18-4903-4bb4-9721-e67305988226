@@ -1,0 +1,62 @@
+@guid = 2298c430-6d42-4217-a00d-584762e54737
+
+###
+GET http://localhost:8091/sensor/{{guid}}
+Content-Type: application/json
+
+###
+GET http://localhost:8091/sensor/all
+
+###
+POST http://localhost:8091/sensor/list
+Content-Type: application/json
+
+{
+  "guids": ["f7a18016-090c-4389-9134-86a074061803", "223e4567-e89b-12d3-a456-426614174000"]
+}
+
+###
+POST http://localhost:8091/sensor/registration
+Content-Type: application/json
+
+{
+  "guid": "4298c430-6d42-4217-a00d-584762e54737",
+  "country": "Hungary",
+  "cityName": "Győr"
+}
+
+###
+GET http://localhost:8091/metrics/avg/temperature
+
+###
+GET http://localhost:8091/metrics/avg/humidity
+
+###
+GET http://localhost:8091/metrics/avg/temperature/{{guid}}
+
+###
+GET http://localhost:8091/metrics/avg/humidity/{{guid}}
+
+###
+POST http://localhost:8091/metrics/range
+Content-Type: application/json
+
+{
+  "guid": "2298c430-6d42-4217-a00d-584762e54737",
+  "startDate": "2026-05-02T00:00:00",
+  "endDate": "2026-05-04T00:00:00"
+}
+
+###
+GET http://localhost:8091/metrics/{{guid}}
+Content-Type: application/json
+
+###
+POST http://localhost:8091/metrics
+Content-Type: application/json
+
+{
+  "guid": "4298c430-6d42-4217-a00d-584762e54737",
+  "temperature": 16,
+  "humidity": 23.00
+}
